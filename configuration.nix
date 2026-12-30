@@ -194,6 +194,11 @@
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFmUpFV6Aa7SrDryunARrpcOM3spgYwRZQantYB6gPYZ will@thebeastmanjaro"
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKYSwODOrerKkBNuitwqjNioFXLDRBKqSJTayFoo1Ude willy@steamdeck"
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIyPkfTI0io9dZsJstcf29tddyrsHr9bnM8UXKtaVJwm will@thenixbeast"
+          # pier's agents, one key per host (dotfiles' modules/pi/pier-secrets.nix): commands
+          # only (`restrict`: no forwarding, agent or pty), and only from that host, over
+          # the tailnet or the LAN.
+          ''restrict,from="100.64.0.2,fd7a:115c:a1e0::2,192.168.1.10" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxeT/aha1T6rC/bDeO5YBwRl76noxR8lMfwNbt+kCf0 pier-agents@thenixbeast''
+          ''restrict,from="100.64.0.3,fd7a:115c:a1e0::3,192.168.1.12" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBBJLrwKoebM8lGawpzYdIx9yvKFvAI5E9KdW6PEYzoG pier-agents@steamdeck''
         ];
       };
       #vulcanus = {
